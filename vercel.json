@@ -1,3 +1,4 @@
+
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
@@ -6,11 +7,11 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://YOUR-API-SERVICE.onrender.com/api/:path*"
+      "destination": "https://my-portfolio-5es7.onrender.com/api/:path*"
     },
     {
       "source": "/sitemap.xml",
-      "destination": "https://YOUR-API-SERVICE.onrender.com/api/sitemap.xml"
+      "destination": "https://my-portfolio-5es7.onrender.com/api/sitemap.xml"
     },
     {
       "source": "/(.*)",
