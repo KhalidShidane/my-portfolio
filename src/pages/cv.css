@@ -1,0 +1,32 @@
+/*
+ * Print rules for the CV page (/cv). This file is only loaded with the CV chunk.
+ * "Download PDF" opens the browser's print dialog → "Save as PDF" produces an A4 file.
+ */
+@page {
+  size: A4;
+  margin: 14mm 0 14mm 0;
+}
+@page :first {
+  margin-top: 0;
+}
+
+@media print {
+  html:has(.cv-sheet),
+  html:has(.cv-sheet) body {
+    background: #fff !important;
+    color-scheme: light;
+  }
+
+  .cv-sheet {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Keep entries in one piece and never strand a heading at the bottom of a page. */
+  .cv-avoid-break {
+    break-inside: avoid;
+  }
+  .cv-sheet h2 {
+    break-after: avoid;
+  }
+}

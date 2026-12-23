@@ -1,0 +1,28 @@
+# Render Blueprint for the API (https://render.com/docs/blueprint-spec).
+# Render → New → Blueprint → select this repository. Secrets marked `sync: false`
+# are entered in the Render dashboard; they are never stored in the repository.
+services:
+  - type: web
+    name: portfolio-api
+    runtime: node
+    plan: free
+    # The API imports ../shared, so build from the repository root.
+    buildCommand: npm ci --prefix server
+    startCommand: npm start --prefix server
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: '24'
+      # Client → Vercel/Netlify proxy → Render proxy → API: two proxies to trust.
+      - key: TRUST_PROXY
+        value: '2'
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI # mongodb+srv://… from MongoDB Atlas
+        sync: false
+      - key: CORS_ORIGIN # e.g. https://your-domain.com,https://your-project.vercel.app
+        sync: false
+      - key: SITE_URL # e.g. https://your-domain.com (used for sitemap.xml)
+        sync: false
