@@ -22,7 +22,7 @@
  * Profile
  * ------------------------------------------------------------------------- */
 export const profile = {
-  name: 'Kahlid shidane',
+  name: 'Khalid shidane',
   role: 'Full-Stack Developer',
   tagline:
     'Building modern, scalable web applications that turn ideas into impactful digital solutions.',
